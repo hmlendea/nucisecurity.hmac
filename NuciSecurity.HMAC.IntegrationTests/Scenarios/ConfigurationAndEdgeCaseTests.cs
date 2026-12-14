@@ -32,9 +32,9 @@ namespace NuciSecurity.HMAC.IntegrationTests.Scenarios
             public TimeSpan Timeout { get; set; }
             public Guid InstanceId { get; set; }
             public Uri BaseUrl { get; set; } = new("http://localhost");
-            public List<string> AllowedHosts { get; set; } = new();
-            public Dictionary<string, string> ConnectionStrings { get; set; } = new();
-            public Dictionary<string, int> Ports { get; set; } = new();
+            public List<string> AllowedHosts { get; set; } = [];
+            public Dictionary<string, string> ConnectionStrings { get; set; } = [];
+            public Dictionary<string, int> Ports { get; set; } = [];
             public NestedConfig Database { get; set; } = new();
         }
 
@@ -47,7 +47,7 @@ namespace NuciSecurity.HMAC.IntegrationTests.Scenarios
             public int Port { get; set; }
             public string Name { get; set; } = string.Empty;
             public bool UseSsl { get; set; }
-            public List<string> Replicas { get; set; } = new();
+            public List<string> Replicas { get; set; } = [];
         }
 
         /// <summary>
@@ -100,7 +100,7 @@ namespace NuciSecurity.HMAC.IntegrationTests.Scenarios
                 Timeout = TimeSpan.FromSeconds(30),
                 InstanceId = Guid.Parse("12345678-1234-1234-1234-123456789012"),
                 BaseUrl = new Uri("https://api.example.com"),
-                AllowedHosts = new List<string> { "localhost", "api.example.com", "cdn.example.com" },
+                AllowedHosts = ["localhost", "api.example.com", "cdn.example.com"],
                 ConnectionStrings = new Dictionary<string, string>
                 {
                     { "Default", "Server=localhost;Database=Test;Trusted_Connection=True;" },
@@ -118,7 +118,7 @@ namespace NuciSecurity.HMAC.IntegrationTests.Scenarios
                     Port = 5432,
                     Name = "NuciSecurityDB",
                     UseSsl = true,
-                    Replicas = new List<string> { "db-replica-1", "db-replica-2" }
+                    Replicas = ["db-replica-1", "db-replica-2"]
                 }
             };
 
@@ -252,12 +252,12 @@ namespace NuciSecurity.HMAC.IntegrationTests.Scenarios
             {
                 ApplicationName = "TestApp",
                 Version = "1.0.0",
-                AllowedHosts = new List<string>(), // Empty list
-                ConnectionStrings = new Dictionary<string, string>(), // Empty dictionary
-                Ports = new Dictionary<string, int>(), // Empty dictionary
+                AllowedHosts = [], // Empty list
+                ConnectionStrings = [], // Empty dictionary
+                Ports = [], // Empty dictionary
                 Database = new NestedConfig
                 {
-                    Replicas = new List<string>() // Empty list
+                    Replicas = [] // Empty list
                 }
             };
 
@@ -279,7 +279,7 @@ namespace NuciSecurity.HMAC.IntegrationTests.Scenarios
                 Version = "2.0.0",
                 DebugMode = true,
                 MaxConnections = 50,
-                AllowedHosts = new List<string> { "host1", "host2" },
+                AllowedHosts = ["host1", "host2"],
                 ConnectionStrings = new Dictionary<string, string> { { "main", "conn-string" } },
                 Database = new NestedConfig
                 {
@@ -287,7 +287,7 @@ namespace NuciSecurity.HMAC.IntegrationTests.Scenarios
                     Port = 5432,
                     Name = "TestDB",
                     UseSsl = false,
-                    Replicas = new List<string> { "replica1" }
+                    Replicas = ["replica1"]
                 }
             };
 
@@ -310,7 +310,7 @@ namespace NuciSecurity.HMAC.IntegrationTests.Scenarios
             {
                 ApplicationName = new string('A', 10000), // 10KB string
                 Version = new string('B', 5000), // 5KB string
-                AllowedHosts = new List<string> { new string('C', 1000), new string('D', 1000) }
+                AllowedHosts = [new string('C', 1000), new string('D', 1000)]
             };
 
             // Act
@@ -329,7 +329,7 @@ namespace NuciSecurity.HMAC.IntegrationTests.Scenarios
             {
                 ApplicationName = "Тест Приложение 🚀 测试应用程序",
                 Version = "1.0.0-α+β.γ",
-                AllowedHosts = new List<string> { "café.example.com", "naïve.example.com", "résumé.example.com" },
+                AllowedHosts = ["café.example.com", "naïve.example.com", "résumé.example.com"],
                 ConnectionStrings = new Dictionary<string, string>
                 {
                     { "unicode", "Server=сервер;Database=база_данных;User=пользователь;Password=пароль;" }

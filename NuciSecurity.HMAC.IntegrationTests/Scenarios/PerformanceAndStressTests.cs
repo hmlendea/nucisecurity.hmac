@@ -28,8 +28,8 @@ namespace NuciSecurity.HMAC.IntegrationTests.Scenarios
             public string Name { get; set; } = string.Empty;
             public int Value { get; set; }
             public DateTime Timestamp { get; set; }
-            public List<string> Tags { get; set; } = new();
-            public Dictionary<string, string> Metadata { get; set; } = new();
+            public List<string> Tags { get; set; } = [];
+            public Dictionary<string, string> Metadata { get; set; } = [];
         }
 
         /// <summary>
@@ -40,10 +40,10 @@ namespace NuciSecurity.HMAC.IntegrationTests.Scenarios
             public string RequestId { get; set; } = string.Empty;
             public UserInfo User { get; set; } = new();
             public OrderInfo Order { get; set; } = new();
-            public List<LineItem> Items { get; set; } = new();
+            public List<LineItem> Items { get; set; } = [];
             public PaymentInfo Payment { get; set; } = new();
             public ShippingInfo Shipping { get; set; } = new();
-            public Dictionary<string, object> Extensions { get; set; } = new();
+            public Dictionary<string, object> Extensions { get; set; } = [];
         }
 
         public sealed class UserInfo
@@ -51,7 +51,7 @@ namespace NuciSecurity.HMAC.IntegrationTests.Scenarios
             public string UserId { get; set; } = string.Empty;
             public string Email { get; set; } = string.Empty;
             public string FullName { get; set; } = string.Empty;
-            public List<string> Roles { get; set; } = new();
+            public List<string> Roles { get; set; } = [];
             public AddressInfo Address { get; set; } = new();
         }
 
@@ -82,7 +82,7 @@ namespace NuciSecurity.HMAC.IntegrationTests.Scenarios
             public int Quantity { get; set; }
             public decimal UnitPrice { get; set; }
             public decimal LineTotal { get; set; }
-            public Dictionary<string, string> Attributes { get; set; } = new();
+            public Dictionary<string, string> Attributes { get; set; } = [];
         }
 
         public sealed class PaymentInfo
@@ -92,7 +92,7 @@ namespace NuciSecurity.HMAC.IntegrationTests.Scenarios
             public string Status { get; set; } = string.Empty;
             public decimal Amount { get; set; }
             public string Currency { get; set; } = string.Empty;
-            public Dictionary<string, string> Details { get; set; } = new();
+            public Dictionary<string, string> Details { get; set; } = [];
         }
 
         public sealed class ShippingInfo
@@ -114,7 +114,7 @@ namespace NuciSecurity.HMAC.IntegrationTests.Scenarios
                 Name = "Performance Test Object",
                 Value = 42,
                 Timestamp = DateTime.UtcNow,
-                Tags = new List<string> { "tag1", "tag2", "tag3" },
+                Tags = ["tag1", "tag2", "tag3"],
                 Metadata = new Dictionary<string, string>
                 {
                     { "key1", "value1" },
@@ -153,7 +153,7 @@ namespace NuciSecurity.HMAC.IntegrationTests.Scenarios
                 Name = "Validation Performance Test",
                 Value = 100,
                 Timestamp = DateTime.UtcNow,
-                Tags = new List<string> { "validation", "performance" },
+                Tags = ["validation", "performance"],
                 Metadata = new Dictionary<string, string> { { "test", "validation" } }
             };
 
@@ -216,7 +216,7 @@ namespace NuciSecurity.HMAC.IntegrationTests.Scenarios
                 Name = "Concurrent Test",
                 Value = 999,
                 Timestamp = DateTime.UtcNow,
-                Tags = new List<string> { "concurrent", "thread-safe" },
+                Tags = ["concurrent", "thread-safe"],
                 Metadata = new Dictionary<string, string> { { "concurrency", "test" } }
             };
 
@@ -271,7 +271,7 @@ namespace NuciSecurity.HMAC.IntegrationTests.Scenarios
                     Name = $"Object {i}",
                     Value = i,
                     Timestamp = DateTime.UtcNow.AddSeconds(i),
-                    Tags = new List<string> { $"tag{i % 10}" },
+                    Tags = [$"tag{i % 10}"],
                     Metadata = new Dictionary<string, string> { { "index", i.ToString() } }
                 };
 
@@ -293,7 +293,7 @@ namespace NuciSecurity.HMAC.IntegrationTests.Scenarios
                 Name = "Deterministic Test",
                 Value = 12345,
                 Timestamp = new DateTime(2026, 6, 15, 12, 0, 0, DateTimeKind.Utc),
-                Tags = new List<string> { "deterministic", "repeatable" },
+                Tags = ["deterministic", "repeatable"],
                 Metadata = new Dictionary<string, string> { { "test", "determinism" } }
             };
 
@@ -329,7 +329,7 @@ namespace NuciSecurity.HMAC.IntegrationTests.Scenarios
                 Name = "Memory Test",
                 Value = 1,
                 Timestamp = DateTime.UtcNow,
-                Tags = new List<string> { "memory", "pressure" },
+                Tags = ["memory", "pressure"],
                 Metadata = new Dictionary<string, string> { { "test", "memory" } }
             };
 
@@ -381,7 +381,7 @@ namespace NuciSecurity.HMAC.IntegrationTests.Scenarios
                     UserId = "user-12345",
                     Email = "performance.test@example.com",
                     FullName = "Performance Test User",
-                    Roles = new List<string> { "user", "premium", "beta-tester" },
+                    Roles = ["user", "premium", "beta-tester"],
                     Address = new AddressInfo
                     {
                         Street = "123 Performance Lane",
@@ -401,8 +401,8 @@ namespace NuciSecurity.HMAC.IntegrationTests.Scenarios
                     Shipping = 15.99m,
                     Total = 345.96m
                 },
-                Items = new List<LineItem>
-                {
+                Items =
+                [
                     new LineItem
                     {
                         ProductId = "PROD-001",
@@ -421,7 +421,7 @@ namespace NuciSecurity.HMAC.IntegrationTests.Scenarios
                         LineTotal = 99.99m,
                         Attributes = new Dictionary<string, string> { { "version", "2.0" }, { "license", "pro" } }
                     }
-                },
+                ],
                 Payment = new PaymentInfo
                 {
                     PaymentId = "PAY-PERF-001",

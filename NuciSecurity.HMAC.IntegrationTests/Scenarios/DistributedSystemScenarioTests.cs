@@ -56,8 +56,8 @@ namespace NuciSecurity.HMAC.IntegrationTests.Scenarios
             public string UserId { get; set; } = string.Empty;
             public string Email { get; set; } = string.Empty;
             public string FullName { get; set; } = string.Empty;
-            public List<string> Roles { get; set; } = new();
-            public Dictionary<string, string> Preferences { get; set; } = new();
+            public List<string> Roles { get; set; } = [];
+            public Dictionary<string, string> Preferences { get; set; } = [];
             public DateTime LastLogin { get; set; }
         }
 
@@ -68,7 +68,7 @@ namespace NuciSecurity.HMAC.IntegrationTests.Scenarios
         {
             public string OrderId { get; set; } = string.Empty;
             public string CustomerId { get; set; } = string.Empty;
-            public List<OrderLineItem> LineItems { get; set; } = new();
+            public List<OrderLineItem> LineItems { get; set; } = [];
             public decimal SubTotal { get; set; }
             public decimal Tax { get; set; }
             public decimal Shipping { get; set; }
@@ -270,11 +270,11 @@ namespace NuciSecurity.HMAC.IntegrationTests.Scenarios
             {
                 OrderId = "ORD-2026-001234",
                 CustomerId = "CUST-56789",
-                LineItems = new List<OrderLineItem>
-                {
+                LineItems =
+                [
                     new OrderLineItem { ProductId = "PROD-001", ProductName = "Widget A", Quantity = 2, UnitPrice = 49.99m, LineTotal = 99.98m },
                     new OrderLineItem { ProductId = "PROD-002", ProductName = "Gadget B", Quantity = 1, UnitPrice = 29.99m, LineTotal = 29.99m }
-                },
+                ],
                 SubTotal = 129.97m,
                 Tax = 13.00m,
                 Shipping = 9.99m,

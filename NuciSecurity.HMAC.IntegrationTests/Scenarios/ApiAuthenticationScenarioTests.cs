@@ -29,7 +29,7 @@ namespace NuciSecurity.HMAC.IntegrationTests.Scenarios
             public string Action { get; set; } = string.Empty;
             public long Timestamp { get; set; }
             public string Nonce { get; set; } = string.Empty;
-            public Dictionary<string, string> Metadata { get; set; } = new();
+            public Dictionary<string, string> Metadata { get; set; } = [];
         }
 
         /// <summary>

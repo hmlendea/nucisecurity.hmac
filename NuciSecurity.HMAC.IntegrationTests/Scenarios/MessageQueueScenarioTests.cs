@@ -27,7 +27,7 @@ namespace NuciSecurity.HMAC.IntegrationTests.Scenarios
             public string CorrelationId { get; set; } = string.Empty;
             public string CausationId { get; set; } = string.Empty;
             public T Payload { get; set; } = default!;
-            public Dictionary<string, string> Headers { get; set; } = new();
+            public Dictionary<string, string> Headers { get; set; } = [];
         }
 
         /// <summary>
@@ -37,7 +37,7 @@ namespace NuciSecurity.HMAC.IntegrationTests.Scenarios
         {
             public string OrderId { get; set; } = string.Empty;
             public string CustomerId { get; set; } = string.Empty;
-            public List<OrderItem> Items { get; set; } = new();
+            public List<OrderItem> Items { get; set; } = [];
             public decimal TotalAmount { get; set; }
             public string Currency { get; set; } = "USD";
             public ShippingAddress ShippingAddress { get; set; } = new();
@@ -74,7 +74,7 @@ namespace NuciSecurity.HMAC.IntegrationTests.Scenarios
         {
             public string ReservationId { get; set; } = Guid.NewGuid().ToString("N");
             public string OrderId { get; set; } = string.Empty;
-            public List<InventoryItem> Items { get; set; } = new();
+            public List<InventoryItem> Items { get; set; } = [];
             public DateTime ExpiresAt { get; set; }
         }
 
@@ -96,8 +96,8 @@ namespace NuciSecurity.HMAC.IntegrationTests.Scenarios
             {
                 OrderId = "ORD-2026-001234",
                 CustomerId = "CUST-56789",
-                Items = new List<OrderItem>
-                {
+                Items =
+                [
                     new OrderItem
                     {
                         ProductId = "PROD-001",
@@ -114,7 +114,7 @@ namespace NuciSecurity.HMAC.IntegrationTests.Scenarios
                         UnitPrice = 29.99m,
                         TotalPrice = 29.99m
                     }
-                },
+                ],
                 TotalAmount = 129.97m,
                 Currency = "USD",
                 ShippingAddress = new ShippingAddress
@@ -158,10 +158,10 @@ namespace NuciSecurity.HMAC.IntegrationTests.Scenarios
             {
                 ReservationId = "RES-2026-001",
                 OrderId = "ORD-2026-001234",
-                Items = new List<InventoryItem>
-                {
+                Items =
+                [
                     new InventoryItem { ProductId = "PROD-001", Quantity = 2, WarehouseId = "WH-001" }
-                },
+                ],
                 ExpiresAt = DateTime.UtcNow.AddHours(1)
             };
 

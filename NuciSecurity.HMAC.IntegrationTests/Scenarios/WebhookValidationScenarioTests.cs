@@ -37,7 +37,7 @@ namespace NuciSecurity.HMAC.IntegrationTests.Scenarios
             public decimal Amount { get; set; }
             public string Currency { get; set; } = string.Empty;
             public string Status { get; set; } = string.Empty;
-            public Dictionary<string, string> Metadata { get; set; } = new();
+            public Dictionary<string, string> Metadata { get; set; } = [];
         }
 
         /// <summary>
@@ -50,7 +50,7 @@ namespace NuciSecurity.HMAC.IntegrationTests.Scenarios
             public string UserId { get; set; } = string.Empty;
             public string Content { get; set; } = string.Empty;
             public DateTime Timestamp { get; set; }
-            public List<Attachment> Attachments { get; set; } = new();
+            public List<Attachment> Attachments { get; set; } = [];
         }
 
         /// <summary>
@@ -182,8 +182,8 @@ namespace NuciSecurity.HMAC.IntegrationTests.Scenarios
                 UserId = "user_abc123",
                 Content = "Hello, world! Check out this file.",
                 Timestamp = DateTime.UtcNow,
-                Attachments = new List<Attachment>
-                {
+                Attachments =
+                [
                     new Attachment
                     {
                         Id = "att_1",
@@ -198,7 +198,7 @@ namespace NuciSecurity.HMAC.IntegrationTests.Scenarios
                         Url = "https://cdn.example.com/images/photo.png",
                         Size = 2048576
                     }
-                }
+                ]
             };
 
             // Act
