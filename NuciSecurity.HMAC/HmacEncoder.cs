@@ -128,16 +128,19 @@ namespace NuciSecurity.HMAC
                     {
                         value = boolValue.ToString().ToLowerInvariant();
                     }
+                    else if (propertyValue is null)
+                    {
+                        value = EmptyValue;
+                    }
+                    else if (propertyValue.GetType().IsClass && propertyValue.GetType() != typeof(string))
+                    {
+                        MethodInfo method = typeof(HmacEncoder).GetMethod(nameof(GetStringForSigning), BindingFlags.NonPublic | BindingFlags.Static)!;
+                        MethodInfo genericMethod = method.MakeGenericMethod(propertyValue.GetType());
+                        value = (string)genericMethod.Invoke(null, new object[] { propertyValue })!;
+                    }
                     else
                     {
-                        if (propertyValue is null)
-                        {
-                            value = EmptyValue;
-                        }
-                        else
-                        {
-                            value = GetPropertyValue(propertyValue);
-                        }
+                        value = GetPropertyValue(propertyValue);
                     }
                 }
 
