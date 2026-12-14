@@ -53,8 +53,16 @@ namespace NuciSecurity.HMAC
             => HmacValidator.IsTokenValid(expectedToken, obj, sharedSecretKey);
 
         private static string GetStringForSigning<TObject>(TObject obj) where TObject : class
+            => GetStringForSigning(obj, new HashSet<object>());
+
+        private static string GetStringForSigning<TObject>(TObject obj, HashSet<object> visitedObjects) where TObject : class
         {
             if (obj is null)
+            {
+                return EmptyValue + FieldSeparator;
+            }
+
+            if (!visitedObjects.Add(obj))
             {
                 return EmptyValue + FieldSeparator;
             }
@@ -103,7 +111,7 @@ namespace NuciSecurity.HMAC
                             }
                             else
                             {
-                                nestedBuilder.Append(GetStringForSigning(item) + FieldSeparator);
+                                nestedBuilder.Append(GetStringForSigning(item, visitedObjects) + FieldSeparator);
                             }
                         }
 
@@ -128,6 +136,31 @@ namespace NuciSecurity.HMAC
                     {
                         value = boolValue.ToString().ToLowerInvariant();
                     }
+<<<<<<< Updated upstream
+||||||| Stash base
+                    else if (propertyValue is null)
+                    {
+                        value = EmptyValue;
+                    }
+                    else if (propertyValue.GetType().IsClass && propertyValue.GetType() != typeof(string))
+                    {
+                        MethodInfo method = typeof(HmacEncoder).GetMethod(nameof(GetStringForSigning), BindingFlags.NonPublic | BindingFlags.Static)!;
+                        MethodInfo genericMethod = method.MakeGenericMethod(propertyValue.GetType());
+                        value = (string)genericMethod.Invoke(null, new object[] { propertyValue })!;
+                    }
+=======
+                    else if (propertyValue is null)
+                    {
+                        value = EmptyValue;
+                    }
+                    else if (propertyValue.GetType().IsClass && propertyValue.GetType() != typeof(string))
+                    {
+                        MethodInfo method = typeof(HmacEncoder).GetMethods(BindingFlags.NonPublic | BindingFlags.Static)
+                            .First(m => m.Name == nameof(GetStringForSigning) && m.GetParameters().Length == 2);
+                        MethodInfo genericMethod = method.MakeGenericMethod(propertyValue.GetType());
+                        value = (string)genericMethod.Invoke(null, new object[] { propertyValue, visitedObjects })!;
+                    }
+>>>>>>> Stashed changes
                     else
                     {
                         if (propertyValue is null)
