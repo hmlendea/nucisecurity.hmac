@@ -136,19 +136,6 @@ namespace NuciSecurity.HMAC
                     {
                         value = boolValue.ToString().ToLowerInvariant();
                     }
-<<<<<<< Updated upstream
-||||||| Stash base
-                    else if (propertyValue is null)
-                    {
-                        value = EmptyValue;
-                    }
-                    else if (propertyValue.GetType().IsClass && propertyValue.GetType() != typeof(string))
-                    {
-                        MethodInfo method = typeof(HmacEncoder).GetMethod(nameof(GetStringForSigning), BindingFlags.NonPublic | BindingFlags.Static)!;
-                        MethodInfo genericMethod = method.MakeGenericMethod(propertyValue.GetType());
-                        value = (string)genericMethod.Invoke(null, new object[] { propertyValue })!;
-                    }
-=======
                     else if (propertyValue is null)
                     {
                         value = EmptyValue;
@@ -160,7 +147,6 @@ namespace NuciSecurity.HMAC
                         MethodInfo genericMethod = method.MakeGenericMethod(propertyValue.GetType());
                         value = (string)genericMethod.Invoke(null, new object[] { propertyValue, visitedObjects })!;
                     }
->>>>>>> Stashed changes
                     else
                     {
                         if (propertyValue is null)
