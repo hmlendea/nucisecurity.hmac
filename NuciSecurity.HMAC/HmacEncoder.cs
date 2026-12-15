@@ -149,14 +149,7 @@ namespace NuciSecurity.HMAC
                     }
                     else
                     {
-                        if (propertyValue is null)
-                        {
-                            value = EmptyValue;
-                        }
-                        else
-                        {
-                            value = GetPropertyValue(propertyValue);
-                        }
+                        value = GetPropertyValue(propertyValue);
                     }
                 }
 

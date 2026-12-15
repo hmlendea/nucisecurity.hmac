@@ -1,5 +1,6 @@
 <Solution>
   <Project Path="NuciSecurity.HMAC/NuciSecurity.HMAC.csproj" />
   <Project Path="NuciSecurity.HMAC.ArchitectureTests/NuciSecurity.HMAC.ArchitectureTests.csproj" />
+  <Project Path="NuciSecurity.HMAC.IntegrationTests/NuciSecurity.HMAC.IntegrationTests.csproj" />
   <Project Path="NuciSecurity.HMAC.UnitTests/NuciSecurity.HMAC.UnitTests.csproj" />
 </Solution>

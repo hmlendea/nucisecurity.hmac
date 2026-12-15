@@ -84,6 +84,7 @@ namespace NuciSecurity.HMAC.ArchitectureTests
             {
                 "NuciSecurity.HMAC/NuciSecurity.HMAC.csproj",
                 "NuciSecurity.HMAC.ArchitectureTests/NuciSecurity.HMAC.ArchitectureTests.csproj",
+                "NuciSecurity.HMAC.IntegrationTests/NuciSecurity.HMAC.IntegrationTests.csproj",
                 "NuciSecurity.HMAC.UnitTests/NuciSecurity.HMAC.UnitTests.csproj"
             }));
         }
