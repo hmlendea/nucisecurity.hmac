@@ -11,16 +11,22 @@
 
 ## 📑 Table of Contents
 
-- [Capabilities](#-capabilities)
-- [Usage](#-usage)
-- [Installation](#-installation)
-- [Development](#️-development)
-- [Architecture](#️-architecture)
-- [Contributing](#-contributing)
-- [Code of Conduct](#-code-of-conduct)
-- [Security](#-security)
-- [License](#-license)
-- [Project Engagement](#-project-engagement)
+- [Capabilities](#capabilities)
+- [Usage](#usage)
+- [Installation](#installation)
+  - [Package Manager Installation](#package-manager-installation)
+- [Development](#development)
+  - [Requirements](#requirements)
+  - [Setup](#setup)
+  - [Build](#build)
+  - [Test](#test)
+- [GitHub Actions](#github-actions)
+- [Architecture](#architecture)
+- [Contributing](#contributing)
+- [Code of Conduct](#code-of-conduct)
+- [Security](#security)
+- [License](#license)
+- [Project Engagement](#project-engagement)
 
 ## ✨ Capabilities
 
@@ -112,11 +118,20 @@ dotnet build
 dotnet test
 ```
 
+## ⚙️ GitHub Actions
+
+| Workflow | Purpose | What it does |
+|----------|---------|--------------|
+| [ .NET ](https://github.com/hmlendea/nucisecurity.hmac/blob/master/.github/workflows/dotnet.yml) | Build and test | Determines the .NET version from the library project file, then restores dependencies, builds the solution, and runs the tests on every push to and pull request targeting `master`. |
+| [ Security ](https://github.com/hmlendea/nucisecurity.hmac/blob/master/.github/workflows/security.yml) | Security scanning | Restores dependencies, checks for vulnerable packages, and runs CodeQL analysis on every push to and pull request targeting `master`, and on a weekly schedule. |
+| [ GitHub Release ](https://github.com/hmlendea/nucisecurity.hmac/blob/master/.github/workflows/github-release.yml) | Release packaging | On a published release, packs the NuGet package, calculates its SHA256 checksum, uploads it to the GitHub release, and appends the checksum to the release notes. |
+| [ NuGet.org Release ](https://github.com/hmlendea/nucisecurity.hmac/blob/master/.github/workflows/nuget-release.yml) | Package publication | On a published release, packs the NuGet package and publishes it to NuGet.org using an OIDC-issued temporary API key. |
+
 ## 🏗️ Architecture
 
 NuciSecurity.HMAC provides deterministic HMAC token generation and validation for .NET applications.
 
-See the [architecture documentation](./ARCHITECTURE.md) for the system context, principal components, runtime flows, ownership boundaries, dependencies, constraints, and extension points.
+See the [Architecture Documentation](./ARCHITECTURE.md) for the system context, principal components, runtime processes, ownership boundaries, dependencies, constraints, and extension points.
 
 ## 🤝 Contributing
 
@@ -151,7 +166,7 @@ See [LICENSE](./LICENSE) for additional information.
 
 ## 💝 Project Engagement
 
-Discovered a problem or have a suggestion? [Open an issue](https://github.com/hmlendea/nucisecurity.hmac/issues)!
+Discovered a problem with NuciSecurity.HMAC or have a suggestion for it? [Open an issue](https://github.com/hmlendea/nucisecurity.hmac/issues)!
 
 If you find this project useful, consider [funding it](https://hmlendea.go.ro/funding) or starring ⭐️ it on GitHub!
 
