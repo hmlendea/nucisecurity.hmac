@@ -124,7 +124,7 @@ dotnet test
 |----------|---------|--------------|
 | [ .NET ](https://github.com/hmlendea/nucisecurity.hmac/blob/master/.github/workflows/dotnet.yml) | Build and test | Determines the .NET version from the library project file, then restores dependencies, builds the solution, and runs the tests on every push to and pull request targeting `master`. |
 | [ Security ](https://github.com/hmlendea/nucisecurity.hmac/blob/master/.github/workflows/security.yml) | Security scanning | Restores dependencies, checks for vulnerable packages, and runs CodeQL analysis on every push to and pull request targeting `master`, and on a weekly schedule. |
-| [ GitHub Release ](https://github.com/hmlendea/nucisecurity.hmac/blob/master/.github/workflows/github-release.yml) | Release packaging | On a published release, packs the NuGet package, calculates its SHA256 checksum, uploads it to the GitHub release, and appends the checksum to the release notes. |
+| [ GitHub Release ](https://github.com/hmlendea/nucisecurity.hmac/blob/master/.github/workflows/github-release.yml) | Release packaging | On a published release, determines the .NET version from the library project file, packs the NuGet package, calculates its SHA256 checksum, uploads it to the GitHub release, and appends the checksum to the release notes. |
 | [ NuGet.org Release ](https://github.com/hmlendea/nucisecurity.hmac/blob/master/.github/workflows/nuget-release.yml) | Package publication | On a published release, packs the NuGet package and publishes it to NuGet.org using an OIDC-issued temporary API key. |
 
 ## 🏗️ Architecture
