@@ -63,12 +63,14 @@ nucisecurity.hmac/
 │   └── NuciSecurity.HMAC.ArchitectureTests.csproj
 └── NuciSecurity.HMAC.UnitTests/
     ├── HmacEncoderTests.cs
+    ├── HmacIgnoreAttributeTests.cs
+    ├── HmacOrderAttributeTests.cs
+    ├── HmacValidatorTests.cs
     ├── NuciSecurity.HMAC.UnitTests.csproj
     └── Helpers/
-        ├── ObjectWithCollectionProperties.cs
-        ├── ObjectWithDifferentOrderAttributes.cs
-        ├── ObjectWithIgnoreAttributes.cs
-        └── ObjectWithOrderAttributes.cs
+        ├── ExpectedHmacTokens.cs
+        ├── TestSharedSecret.cs
+        └── ObjectWith*.cs (fixture objects)
 ```
 
 ### NuciSecurity.HMAC (Main Library)
@@ -91,19 +93,21 @@ NuciSecurity.HMAC/
 
 ```
 NuciSecurity.HMAC.UnitTests/
-├── HmacEncoderTests.cs                    # 7 test cases
+├── HmacEncoderTests.cs                    # 81 test cases
+├── HmacIgnoreAttributeTests.cs            # 9 test cases
+├── HmacOrderAttributeTests.cs             # 12 test cases
+├── HmacValidatorTests.cs                  # 36 test cases
 ├── NuciSecurity.HMAC.UnitTests.csproj
 └── Helpers/
-    ├── ObjectWithCollectionProperties.cs
-    ├── ObjectWithDifferentOrderAttributes.cs
-    ├── ObjectWithIgnoreAttributes.cs
-    └── ObjectWithOrderAttributes.cs
+    ├── ExpectedHmacTokens.cs
+    ├── TestSharedSecret.cs
+    └── ObjectWith*.cs (fixture objects)
 ```
 
 **Responsibilities**:
 - Unit tests for all public API
-- Test helper objects for attribute scenarios
-- NUnit 4.5.1 test framework
+- Test helper objects for attribute, ordering, collection, and normalisation scenarios
+- NUnit 5.x test framework
 
 ### NuciSecurity.HMAC.ArchitectureTests (Architecture Test Project)
 
@@ -138,7 +142,10 @@ NuciSecurity.HMAC.ArchitectureTests/
 
 | File | Purpose |
 |------|---------|
-| `HmacEncoderTests.cs` | All 7 unit tests |
+| `HmacEncoderTests.cs` | The 81 encoder test cases |
+| `HmacValidatorTests.cs` | The 36 validator test cases |
+| `HmacIgnoreAttributeTests.cs` | The 9 `[HmacIgnore]` metadata cases |
+| `HmacOrderAttributeTests.cs` | The 12 `[HmacOrder]` metadata cases |
 | `ObjectWithIgnoreAttributes.cs` | Test `[HmacIgnore]` |
 | `ObjectWithOrderAttributes.cs` | Test `[HmacOrder]` |
 | `ObjectWithCollectionProperties.cs` | Test collections |

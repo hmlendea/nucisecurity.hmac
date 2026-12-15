@@ -75,7 +75,7 @@ static string GetStringForSigning<TObject>(TObject obj) where TObject : class
         }
         else
         {
-            // Single value - normalize
+            // Single value - normalise
             value = propertyValue switch
             {
                 DateTime dt => dt.ToString("O"),
@@ -100,7 +100,7 @@ static string GetStringForSigning<TObject>(TObject obj) where TObject : class
    - Then: Remaining properties by name alphabetically
    - Default order: `int.MaxValue` (processed last)
 
-### Value Normalization
+### Value Normalisation
 
 | Input Type | Output Format |
 |------------|---------------|
@@ -220,18 +220,19 @@ All methods are **thread-safe** — no shared mutable state, pure functions of i
 
 ## Test Coverage
 
-See `NuciSecurity.HMAC.UnitTests/HmacEncoderTests.cs`:
-- `[HmacIgnore]` attribute behavior (2 test cases)
-- `[HmacOrder]` attribute behavior (2 test cases)
-- Collection property handling (1 test case)
-- Deterministic generation (2 test cases with different ignored values)
+See `NuciSecurity.HMAC.UnitTests/HmacEncoderTests.cs`, which holds 81 test cases covering:
+- `[HmacIgnore]` and `[HmacOrder]` attribute behaviour, including ignored ordered properties and duplicate or negative order values
+- Scalar and complex collections, including null collections, empty collections, null elements, non-generic collections, and value-type collections
+- Value normalisation for booleans, date times, enumerations, integers, longs, doubles, floats, decimals, and custom value types
+- Recursion, repeated references, self-referencing objects, and inherited or overridden properties
+- Determinism, secret sensitivity, token length, absence of Base64 padding, and input validation
 
 ## Modification Impact
 
 | Change | Affected Areas |
 |--------|----------------|
 | Property selection logic | Token format, validation compatibility |
-| Value normalization | Token format, validation compatibility |
+| Value normalisation | Token format, validation compatibility |
 | Sort order | Token format, validation compatibility |
 | Constants (separators, salt) | Token format, validation compatibility |
 | HMAC algorithm | Security, token format |

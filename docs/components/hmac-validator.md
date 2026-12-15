@@ -80,7 +80,7 @@ return HmacEncoder.GenerateToken(obj, sharedSecretKey).Equals(expectedToken);
 
 - Uses `string.Equals` (ordinal, case-sensitive)
 - **Not constant-time** — acceptable for HMAC validation
-- Exact match required (no trimming, no normalization)
+- Exact match required (no trimming, no normalisation)
 
 ## Dependencies
 
@@ -97,10 +97,13 @@ All methods are **thread-safe** — no shared mutable state, pure functions of i
 
 ## Test Coverage
 
-No direct tests for `HmacValidator` — validation tested indirectly through `HmacEncoderTests`:
-- Valid tokens return `true` / no exception
-- Invalid tokens return `false` / throw `SecurityException`
-- Null/empty token handling
+`NuciSecurity.HMAC.UnitTests/HmacValidatorTests.cs` holds 36 direct test cases covering:
+- Valid tokens return `true` and pass `Validate` without an exception
+- Invalid, tampered, re-cased, and whitespace-suffixed tokens return `false` and throw `SecurityException`
+- Null, empty, and whitespace tokens are rejected as `false` / `SecurityException` before input validation
+- Null objects and null or blank secrets raise `ArgumentNullException` / `ArgumentException` with the correct parameter name
+- Changing an `[HmacIgnore]` property does not invalidate the token
+- `IsTokenValid` and `Validate` always agree
 
 ## Modification Impact
 

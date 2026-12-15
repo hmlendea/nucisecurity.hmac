@@ -38,8 +38,11 @@ NuciSecurity.HMAC (net10.0)
 └── NuciSecurity.HMAC.csproj
 
 NuciSecurity.HMAC.UnitTests (net10.0)
-├── HmacEncoderTests.cs     # Encoder tests
-└── Helpers/                # Test object models
+├── HmacEncoderTests.cs          # Encoder tests
+├── HmacValidatorTests.cs        # Validator tests
+├── HmacIgnoreAttributeTests.cs  # [HmacIgnore] metadata tests
+├── HmacOrderAttributeTests.cs   # [HmacOrder] metadata tests
+└── Helpers/                     # Test object models and expected tokens
 
 NuciSecurity.HMAC.ArchitectureTests (net10.0)
 ├── DependencyBoundaryTests.cs      # ArchUnit.NET dependency rules
@@ -92,7 +95,7 @@ Input Object
 │    ├─ If IEnumerable (not string):                           │
 │    │   ├─ If element is class → recurse GetStringForSigning  │
 │    │   └─ Else → Join(FieldSeparator, ToString())            │
-│    └─ Else: Normalize value                                  │
+│    └─ Else: Normalise value                                  │
 │        ├─ DateTime → "O" format                              │
 │        ├─ bool → "true"/"false"                              │
 │        ├─ null → EmptyValue marker                           │
@@ -182,7 +185,7 @@ bool result
 
 ## Extension Points
 
-- **Attributes**: Only `[HmacIgnore]` and `[HmacOrder]` recognized
+- **Attributes**: Only `[HmacIgnore]` and `[HmacOrder]` recognised
 - **Properties**: Public instance only (no fields, private, static)
 - **Collections**: Auto-detect complex vs scalar element types
 - **Value formatting**: Fixed for DateTime/bool/null; ToString() for rest

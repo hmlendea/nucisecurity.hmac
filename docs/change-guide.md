@@ -25,7 +25,7 @@ This guide explains how to safely modify common areas of NuciSecurity.HMAC.
 | Add new property without attributes | ✅ Yes | New property included |
 | Change property type (same string repr) | ⚠️ Maybe | If string representation changes |
 | Add logging | ❌ No | No token logic change |
-| Add null checks | ❌ No | Defensive, no behavior change |
+| Add null checks | ❌ No | Defensive, no behaviour change |
 | Refactor method internals | ❌ No | If output unchanged |
 
 ## Modifying Token Generation
@@ -165,7 +165,7 @@ public class HmacOrderAttribute(int order) : Attribute
 <PackageReference Include="NuciExtensions" Version="5.4.0" />
 ```
 
-**Check**: Verify `Reverse()` and `InvertCase()` behavior unchanged.
+**Check**: Verify `Reverse()` and `InvertCase()` behaviour unchanged.
 
 ### Adding New Dependency
 
@@ -266,9 +266,9 @@ Before merging any change:
 - [ ] Does it change token generation? → Breaking change
 - [ ] Does it change validation logic? → Test thoroughly
 - [ ] Does it add/remove properties? → Breaking change
-- [ ] Does it change attribute behavior? → Breaking change
+- [ ] Does it change attribute behaviour? → Breaking change
 - [ ] Does it change dependencies? → Check licenses
-- [ ] Are all 7 tests passing? → Required
+- [ ] Are all 341 tests passing? → Required
 - [ ] Is documentation updated? → Required
 - [ ] Is version bumped appropriately? → Required
 

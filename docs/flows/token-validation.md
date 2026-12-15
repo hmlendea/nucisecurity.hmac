@@ -57,7 +57,7 @@ if (string.IsNullOrWhiteSpace(expectedToken))
 }
 ```
 - **Purpose**: Early exit for empty tokens
-- **Behavior**: Returns `false` (not exception)
+- **Behaviour**: Returns `false` (not exception)
 - **Rationale**: Empty token is invalid, not an error condition
 
 #### Step 2: Input Validation
@@ -85,7 +85,7 @@ return generatedToken.Equals(expectedToken);
 ```
 - **Method**: `string.Equals` (ordinal, case-sensitive)
 - **Not constant-time**: Acceptable for HMAC validation
-- **Exact match**: No trimming, no normalization
+- **Exact match**: No trimming, no normalisation
 - **Case-sensitive**: Token case matters (due to `InvertCase`)
 
 #### Step 5: Return
@@ -126,7 +126,7 @@ generatedToken.Equals(expectedToken)
 - **Ordinal comparison**: Byte-by-byte, case-sensitive
 - **No culture awareness**: Invariant culture
 - **No trimming**: Whitespace matters
-- **No normalization**: Exact string match required
+- **No normalisation**: Exact string match required
 
 ### Why Regeneration?
 
@@ -181,19 +181,22 @@ All methods are **thread-safe** — no shared mutable state.
 
 ## Test Coverage
 
-No direct tests for `HmacValidator` — tested indirectly:
+`NuciSecurity.HMAC.UnitTests/HmacValidatorTests.cs` holds 36 direct test cases, including:
 
 | Test | Validates |
 |------|-----------|
-| `GivenAnObjectWithIgnoreAttributes...` | Ignored properties don't affect validation |
-| `GivenAnObjectWithOrderAttributes...` | Order affects validation |
-| `GivenAnObjectWithCollectionProperties...` | Collections validated correctly |
-
-**Gap**: No direct tests for:
-- `IsTokenValid` returning `false` for invalid tokens
-- `Validate` throwing `SecurityException`
-- Null/empty token handling in `IsTokenValid`
-- Null object/secret throwing `ArgumentNullException`
+| `GivenAValidToken_WhenValidating_ThenTheTokenIsValid` | Valid token returns `true` and passes `Validate` |
+| `GivenAnInvalidToken_WhenValidating_ThenTheTokenIsNotValid` | Invalid token returns `false` |
+| `GivenAnInvalidToken_WhenValidating_ThenASecurityExceptionIsThrown` | `Validate` throws `SecurityException` |
+| `GivenAnInvalidToken_WhenValidating_ThenTheExceptionMessageIsTheDocumentedMessage` | Exception message content |
+| `GivenAnEmptyToken_WhenValidating_ThenTheTokenIsNotValid` | Null, empty, and whitespace tokens return `false` |
+| `GivenANullObject_WhenValidating_ThenAnArgumentNullExceptionIsThrown` | Null object guard with parameter name |
+| `GivenANullSecret_WhenValidating_ThenAnArgumentNullExceptionIsThrown` | Null secret guard with parameter name |
+| `GivenABlankSecret_WhenValidating_ThenAnArgumentExceptionIsThrown` | Blank secret guard |
+| `GivenATamperedObject_WhenValidating_ThenTheTokenIsNotValid` | Tampering detection |
+| `GivenATokenWithDifferentCasing_WhenValidating_ThenTheTokenIsNotValid` | Case-sensitive comparison |
+| `GivenATokenWithTrailingWhitespace_WhenValidating_ThenTheTokenIsNotValid` | No trimming |
+| `GivenAToken_WhenValidatingWithBothMethods_ThenBothMethodsAgree` | `Validate` / `IsTokenValid` symmetry |
 
 ## Invariants
 

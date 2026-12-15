@@ -6,7 +6,7 @@
 **Invariant**: `GenerateToken(obj, secret) == GenerateToken(obj, secret)` for all valid inputs.
 - Same object instance or equivalent object → same token
 - Same secret → same token
-- No randomness, no time-dependent behavior
+- No randomness, no time-dependent behaviour
 
 ### 2. Order Sensitivity
 **Invariant**: Property order affects token.
@@ -114,14 +114,17 @@
 | `GivenAnObjectWithIgnoreAttributes...` | Ignored property value doesn't affect token |
 | `GivenAnObjectWithOrderAttributes...` | Order attribute changes token |
 | `GivenAnObjectWithCollectionProperties...` | Complex collections processed recursively |
-| Deterministic cases | Same input → same output |
-
-### Missing Test Invariants (Gaps)
-- No direct tests for `HmacValidator` methods
-- No tests for null/empty token handling in `IsTokenValid`
-- No tests for `ArgumentNullException` on null object/secret
-- No tests for `SecurityException` message content
-- No tests for case sensitivity of token comparison
+| `GivenAnObjectWithABooleanProperty...` | Booleans are lowercased |
+| `GivenAnObjectWithADateTimeProperty...` | Date times use the round-trip format |
+| `GivenANullStringProperty...` | Nulls use the empty-value marker |
+| `GivenASelfReferencingObject...` | Recursion terminates on a cycle |
+| `GivenAnInvalidToken_WhenValidating...` | Invalid tokens are rejected |
+| `GivenAnEmptyToken_WhenValidating...` | Null, empty, and whitespace tokens are rejected |
+| `GivenANullObject_WhenValidating...` | Null objects raise `ArgumentNullException` |
+| `GivenAnInvalidSecret_WhenValidating...` | Null and blank secrets raise `ArgumentNullException` / `ArgumentException` |
+| `GivenAnInvalidToken_WhenValidating_ThenTheExceptionMessageIsTheDocumentedMessage` | `SecurityException` message content |
+| `GivenATokenWithDifferentCasing_WhenValidating...` | Token comparison is case-sensitive |
+| Deterministic cases | Same input -> same output |
 
 ## Breaking Change Invariants
 
@@ -130,7 +133,7 @@ Any change to the following **breaks token compatibility**:
 | Component | Breaking Changes |
 |-----------|------------------|
 | Property selection | Adding/removing properties from string-for-signing |
-| Value normalization | Changing format for any type |
+| Value normalisation | Changing format for any type |
 | Sort order | Changing property ordering logic |
 | Constants | Changing separators, salt, prefix format |
 | HMAC algorithm | Changing from SHA512 |
