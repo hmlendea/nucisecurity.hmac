@@ -2,13 +2,23 @@
 
 ## Overview
 
-NuciSecurity.HMAC uses **NUnit 4.5.1** for unit testing with **7 test cases** covering all major functionality, and **NUnit + ArchUnit.NET + Roslyn** for architecture testing with **144 test cases** enforcing the documented architectural boundaries and code conventions.
+NuciSecurity.HMAC uses **NUnit 5.0.0** for unit testing with **138 test cases** covering the documented generation, validation, ordering, attribute, and error-handling contracts, **NUnit + ArchUnit.NET + Roslyn** for architecture testing with **144 test cases** enforcing the documented architectural boundaries and code conventions, and **NUnit** for the **59 integration scenarios**.
 
 ## Test Strategy
 
 ### Test Pyramid
 
 ```
+┌──────────────────────────┐
+│ Integration Tests (59)   │  - NuciSecurity.HMAC.IntegrationTests
+│  ┌─────────────────────┐ │
+│  │ API Authentication  │ │
+│  │ Configuration       │ │
+│  │ Distributed Systems│ │
+│  │ Message Queues      │ │
+│  │ Webhooks            │ │
+│  └─────────────────────┘ │
+└──────────────────────────┘
 ┌───────────────────────────┐
 │  Architecture Tests (144) │  - NuciSecurity.HMAC.ArchitectureTests
 │  ┌──────────────────────┐ │
@@ -19,7 +29,7 @@ NuciSecurity.HMAC uses **NUnit 4.5.1** for unit testing with **7 test cases** co
 │  └──────────────────────┘ │
 └───────────────────────────┘
 ┌─────────────────┐
-│  Unit Tests     │  (7 tests) - NuciSecurity.HMAC.UnitTests
+│  Unit Tests     │  (138 tests) - NuciSecurity.HMAC.UnitTests
 │  ┌─────────────┐ │
 │  │ HmacEncoder  │ │
 │  │  Tests      │ │
@@ -28,6 +38,9 @@ NuciSecurity.HMAC uses **NUnit 4.5.1** for unit testing with **7 test cases** co
 │  │ HmacValidator│ │
 │  │  Tests      │ │
 │  └─────────────┘ │
+│  ┌─────────────────────┐ │
+│  │ Attribute Tests (21) │ │
+│  └─────────────────────┘ │
 └─────────────────┘
 ```
 
@@ -35,25 +48,27 @@ NuciSecurity.HMAC uses **NUnit 4.5.1** for unit testing with **7 test cases** co
 
 | Component | Test Cases | Coverage |
 |-----------|------------|----------|
-| HmacEncoder | 4 | 100% |
-| HmacValidator | 3 | 100% |
-| Attributes | 0 (tested via components) | N/A |
-| Error handling | 7 (via exceptions) | 100% |
+| HmacEncoder | 81 | Generation, ordering, ignore, collections, normalisation, recursion, token format, input validation |
+| HmacValidator | 36 | Boolean and exception validation, tampering, casing, whitespace, input validation |
+| HmacIgnoreAttribute | 9 | Usage metadata, discovery, exclusion |
+| HmacOrderAttribute | 12 | Usage metadata, order exposure, read-only property, ordering effect |
 | Architecture boundaries | 144 | Documented rules only |
 
-## Test Organization
+## Test Organisation
 
 ### Test Project Structure
 
 ```
 NuciSecurity.HMAC.UnitTests/
 ├── HmacEncoderTests.cs
+├── HmacIgnoreAttributeTests.cs
+├── HmacOrderAttributeTests.cs
+├── HmacValidatorTests.cs
 ├── NuciSecurity.HMAC.UnitTests.csproj
 ├── Helpers/
-│   ├── ObjectWithCollectionProperties.cs
-│   ├── ObjectWithDifferentOrderAttributes.cs
-│   ├── ObjectWithIgnoreAttributes.cs
-│   └── ObjectWithOrderAttributes.cs
+│   ├── ExpectedHmacTokens.cs
+│   ├── TestSharedSecret.cs
+│   └── ObjectWith*.cs (fixture objects)
 └── obj/ (generated)
 
 NuciSecurity.HMAC.ArchitectureTests/
@@ -73,10 +88,11 @@ NuciSecurity.HMAC.ArchitectureTests/
 
 ### Test Categories
 
-1. **Token Generation Tests** (4 cases)
-2. **Token Validation Tests** (3 cases)
-3. **Error Handling Tests** (7 cases via exceptions)
+1. **Token Generation Tests** (81 cases)
+2. **Token Validation Tests** (36 cases)
+3. **Attribute Tests** (21 cases)
 4. **Architecture Tests** (144 cases)
+5. **Integration Tests** (59 cases)
 
 ### Architecture Test Fixtures
 
@@ -99,10 +115,10 @@ The architecture tests load the production assembly explicitly, exclude test ass
 
 ```xml
 <ItemGroup>
-  <PackageReference Include="Microsoft.NET.Test.Sdk" Version="18.3.0" />
-  <PackageReference Include="Moq" Version="4.20.72" />
-  <PackageReference Include="NUnit" Version="4.5.1" />
-  <PackageReference Include="NUnit3TestAdapter" Version="6.2.0" />
+  <PackageReference Include="Microsoft.NET.Test.Sdk" Version="18.11.0" />
+  <PackageReference Include="Moq" Version="4.21.0" />
+  <PackageReference Include="NUnit" Version="5.0.0" />
+  <PackageReference Include="NUnit3TestAdapter" Version="6.3.1" />
 </ItemGroup>
 ```
 
@@ -316,14 +332,16 @@ dotnet test NuciSecurity.HMAC.ArchitectureTests/NuciSecurity.HMAC.ArchitectureTe
 
 ```
 Test run started: 2026-01-15 10:30:00Z
-Test run completed: 2026-01-15 10:30:05Z
+Test run completed: 2026-01-15 10:30:07Z
 
-Total tests: 63
-Passed: 63
+Total tests: 341
+Passed: 341
 Failed: 0
 Skipped: 0
-Time: 5.123 seconds
+Time: 7.000 seconds
 ```
+
+Breakdown: 138 unit tests, 144 architecture tests, and 59 integration tests.
 
 ## Test Quality Gates
 
@@ -352,7 +370,7 @@ Time: 5.123 seconds
 
 1. **Follow existing patterns**
 2. **Use helper objects from Helpers/**
-3. **Test one behavior per test**
+3. **Test one behaviour per test**
 4. **Use descriptive test names**
 5. **Include assertions for all expected outcomes**
 
@@ -365,7 +383,6 @@ Time: 5.123 seconds
 
 ### Test Coverage Gaps
 
-- **Integration tests**: Not implemented (out of scope)
 - **Performance tests**: Not implemented (out of scope)
 - **Fuzzing**: Not implemented (out of scope)
 - **Public API baseline**: The public surface is checked for namespace membership, but removals are not detected against a versioned baseline

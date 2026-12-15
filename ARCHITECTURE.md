@@ -181,6 +181,9 @@ Boundary rules:
 
 Paths:
 - `NuciSecurity.HMAC.UnitTests/HmacEncoderTests.cs`
+- `NuciSecurity.HMAC.UnitTests/HmacValidatorTests.cs`
+- `NuciSecurity.HMAC.UnitTests/HmacIgnoreAttributeTests.cs`
+- `NuciSecurity.HMAC.UnitTests/HmacOrderAttributeTests.cs`
 - `NuciSecurity.HMAC.UnitTests/Helpers/*.cs`
 
 Responsibilities:
@@ -191,7 +194,7 @@ Responsibilities:
 
 Boundary rules:
 - Test project references main project via `ProjectReference`
-- Uses NUnit 4.x + Moq
+- Uses NUnit 5.x + Moq
 - No `InternalsVisibleTo`; tests only exercise public API
 
 ### Architecture Tests
@@ -370,7 +373,7 @@ sequenceDiagram
 |--------------------|--------|----------------|---------------------------|
 | Target Framework | `NuciSecurity.HMAC.csproj` | `net10.0` | Fixed per release |
 | NuciExtensions Version | `NuciSecurity.HMAC.csproj` | `5.3.1` | Updated via NuGet |
-| Test Framework | `NuciSecurity.HMAC.UnitTests.csproj` | NUnit 4.5.1, Moq 4.20.72 | Updated via NuGet |
+| Test Framework | `NuciSecurity.HMAC.UnitTests.csproj` | NUnit 5.0.0, Moq 4.21.0 | Updated via NuGet |
 | Shared Secret | Caller at runtime | HMAC key | Never hardcoded; caller responsibility |
 
 No configuration files, environment variables, or runtime configuration sources are used by the library.
@@ -536,7 +539,7 @@ Not supported. HMAC-SHA512 is hardcoded. Changing requires library modification 
 | Public API - Validator | `NuciSecurity.HMAC/HmacValidator.cs` |
 | Public API - Attributes | `NuciSecurity.HMAC/HmacIgnoreAttribute.cs`, `NuciSecurity.HMAC/HmacOrderAttribute.cs` |
 | Internal Implementation | `NuciSecurity.HMAC/HmacEncoder.cs` (private static members) |
-| Unit Tests | `NuciSecurity.HMAC.UnitTests/HmacEncoderTests.cs` |
+| Unit Tests | `NuciSecurity.HMAC.UnitTests/HmacEncoderTests.cs`, `NuciSecurity.HMAC.UnitTests/HmacValidatorTests.cs`, `NuciSecurity.HMAC.UnitTests/HmacIgnoreAttributeTests.cs`, `NuciSecurity.HMAC.UnitTests/HmacOrderAttributeTests.cs` |
 | Test Helpers | `NuciSecurity.HMAC.UnitTests/Helpers/*.cs` |
 | Architecture Tests | `NuciSecurity.HMAC.ArchitectureTests/*.cs` |
 | Project Configuration | `NuciSecurity.HMAC/NuciSecurity.HMAC.csproj` |
